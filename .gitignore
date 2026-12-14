@@ -1,0 +1,13 @@
+# Rahasia & konfigurasi lokal
+.env
+# Log & berkas keluaran
+storage/logs/*.log
+storage/exports/*
+storage/uploads/*
+# Dependensi / alat
+/vendor/
+composer.lock
+.idea/
+.vscode/
+*.zip
+__pycache__/

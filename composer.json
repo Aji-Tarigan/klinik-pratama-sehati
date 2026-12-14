@@ -1,0 +1,20 @@
+{
+    "name": "klinik/klinik-pratama-sehati",
+    "description": "Sistem Informasi Manajemen Klinik Pratama Sehati (PHP native + MySQL/MariaDB)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*"
+    },
+    "scripts": {
+        "lint": "bash tests/lint.sh",
+        "test": "bash tests/run_all.sh",
+        "serve": "php -S localhost:8080 -t public public/index.php"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

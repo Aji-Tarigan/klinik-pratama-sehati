@@ -1,0 +1,19 @@
+# Akar proyek: seluruh permintaan diarahkan ke folder public/ (document root sebenarnya).
+# Dengan begitu .env, backend/, database/, storage/, docs/, tests/ tidak pernah dapat dibuka lewat URL.
+# Di hosting yang document root-nya bisa diarahkan ke public/, berkas ini tidak diperlukan.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !(^|/)public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^(\.env.*|composer\.(json|lock)|.*\.(sql|md|log|sh|py))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
